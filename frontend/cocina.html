@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Sazón en Vivo · Cocina</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="pagina-cocina">
+  <header class="barra">
+    <div class="barra__marca">🍲 La Sazón en Vivo <span class="chip chip--rol chip--cocina">Cocina</span></div>
+    <div class="barra__acciones">
+      <span id="personalConectado" class="barra__info" title="Personal conectado"></span>
+      <span id="estadoConexion" class="conexion">Conectando…</span>
+      <span class="barra__usuario">👨‍🍳 <span id="nombreUsuario"></span></span>
+      <button id="btnSalir" class="boton boton--fantasma">Salir</button>
+    </div>
+  </header>
+
+  <main class="tablero">
+    <section class="columna" data-estado="Pendiente">
+      <h2 class="columna__titulo">🆕 Nuevos <span class="contador-columna" id="cuentaPendiente">0</span></h2>
+      <div class="columna__lista" id="colPendiente"></div>
+    </section>
+    <section class="columna" data-estado="En Preparación">
+      <h2 class="columna__titulo">🔥 En preparación <span class="contador-columna" id="cuentaPreparacion">0</span></h2>
+      <div class="columna__lista" id="colPreparacion"></div>
+    </section>
+    <section class="columna" data-estado="Listo para Servir">
+      <h2 class="columna__titulo">✅ Listos para servir <span class="contador-columna" id="cuentaListo">0</span></h2>
+      <div class="columna__lista" id="colListo"></div>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/cocina.js"></script>
+</body>
+</html>

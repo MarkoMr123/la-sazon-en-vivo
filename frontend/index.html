@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Sazón en Vivo · Iniciar sesión</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="pagina-login">
+  <main class="login">
+    <section class="login__marca">
+      <div class="logo">🍲</div>
+      <h1>La Sazón en Vivo</h1>
+      <p>Pedidos del salón a la cocina en tiempo real, sin papelitos ni gritos.</p>
+      <ul class="login__ventajas">
+        <li>🧑‍🍳 La cocina ve cada pedido al instante</li>
+        <li>🔔 El mozo recibe un aviso cuando el plato está listo</li>
+        <li>⚡ Comunicación bidireccional con Socket.IO</li>
+      </ul>
+    </section>
+
+    <section class="tarjeta login__formulario">
+      <div class="pestanas" role="tablist">
+        <button class="pestana pestana--activa" data-pestana="ingresar" role="tab">Ingresar</button>
+        <button class="pestana" data-pestana="registrar" role="tab">Registrarse</button>
+      </div>
+
+      <!-- Formulario de inicio de sesión -->
+      <form id="formIngresar" class="formulario" autocomplete="on">
+        <label>Usuario
+          <input name="usuario" type="text" placeholder="ej. mozo1" required autocomplete="username" />
+        </label>
+        <label>Contraseña
+          <input name="password" type="password" placeholder="••••••" required autocomplete="current-password" />
+        </label>
+        <button class="boton boton--primario" type="submit">Iniciar sesión</button>
+        <p class="ayuda">Usuarios de prueba: <b>mozo1</b>, <b>mozo2</b>, <b>cocinero1</b> · clave <b>123456</b></p>
+      </form>
+
+      <!-- Formulario de registro -->
+      <form id="formRegistrar" class="formulario oculto" autocomplete="off">
+        <label>Nombre completo
+          <input name="nombre" type="text" placeholder="ej. Ana Torres" required minlength="3" maxlength="50" />
+        </label>
+        <label>Usuario
+          <input name="usuario" type="text" placeholder="ej. ana.torres" required pattern="[a-zA-Z0-9._]{3,20}" />
+        </label>
+        <label>Contraseña
+          <input name="password" type="password" placeholder="mínimo 6 caracteres" required minlength="6" />
+        </label>
+        <fieldset class="selector-rol">
+          <legend>Rol</legend>
+          <label class="opcion-rol"><input type="radio" name="rol" value="mozo" checked /> 🧑‍💼 Mozo</label>
+          <label class="opcion-rol"><input type="radio" name="rol" value="cocinero" /> 👨‍🍳 Cocinero</label>
+        </fieldset>
+        <button class="boton boton--primario" type="submit">Crear cuenta</button>
+      </form>
+
+      <p id="mensajeError" class="mensaje-error" role="alert"></p>
+    </section>
+  </main>
+
+  <script src="js/comun.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

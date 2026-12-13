@@ -1,0 +1,23 @@
+{
+  "name": "restaurante-tiempo-real-backend",
+  "version": "1.0.0",
+  "description": "Backend de la app de gestión de pedidos en tiempo real (Mozos y Cocina) con Express, Socket.IO y MongoDB",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node src/scripts/seed.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongodb": "^7.10.0",
+    "socket.io": "^4.8.4"
+  }
+}

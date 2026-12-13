@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Sazón en Vivo · Mozo</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="barra">
+    <div class="barra__marca">🍲 La Sazón en Vivo <span class="chip chip--rol">Mozo</span></div>
+    <div class="barra__acciones">
+      <span id="personalConectado" class="barra__info" title="Personal conectado"></span>
+      <span id="estadoConexion" class="conexion">Conectando…</span>
+      <span class="barra__usuario">👤 <span id="nombreUsuario"></span></span>
+      <button id="btnSalir" class="boton boton--fantasma">Salir</button>
+    </div>
+  </header>
+
+  <main class="mozo">
+    <!-- ================= Nuevo pedido ================= -->
+    <section class="tarjeta">
+      <h2>1. Seleccione la mesa</h2>
+      <div id="mesas" class="mesas"></div>
+
+      <h2>2. Agregue los platos</h2>
+      <div id="carta" class="carta"><p class="vacio">Cargando la carta…</p></div>
+    </section>
+
+    <aside class="tarjeta resumen">
+      <h2>Resumen del pedido</h2>
+      <p class="resumen__mesa">Mesa: <b id="mesaSeleccionada">—</b></p>
+      <ul id="listaResumen" class="resumen__lista"><li class="vacio">Aún no agrega platos</li></ul>
+      <label class="resumen__obs">Observación para cocina (opcional)
+        <textarea id="observacion" maxlength="150" rows="2" placeholder="ej. sin cebolla, término medio…"></textarea>
+      </label>
+      <p class="resumen__total">Total: <b id="totalPedido">S/ 0.00</b></p>
+      <button id="btnEnviar" class="boton boton--primario boton--grande" disabled>Enviar a cocina 🚀</button>
+    </aside>
+
+    <!-- ================= Mis pedidos ================= -->
+    <section class="tarjeta mis-pedidos">
+      <div class="titulo-seccion">
+        <h2>Mis pedidos</h2>
+        <div class="filtros">
+          <label><input type="checkbox" id="ocultarEntregados" checked /> Ocultar entregados</label>
+        </div>
+      </div>
+      <div id="listaPedidos" class="lista-pedidos"><p class="vacio">No tiene pedidos todavía.</p></div>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/mozo.js"></script>
+</body>
+</html>
